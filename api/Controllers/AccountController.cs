@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace api.Controllers
 {
-    [Route("api/accounts")]
+    [Route("accounts")]
     [ApiController]
     public class AccountController : ControllerBase
     {
