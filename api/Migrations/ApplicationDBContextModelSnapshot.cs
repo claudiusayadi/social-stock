@@ -51,13 +51,13 @@ namespace api.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "c6534471-b6fc-45e6-baf1-1085df53c7aa",
+                            Id = "12e5ab8a-84c6-4a72-9100-ec6d5bb3a3a4",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
-                            Id = "4574cb52-72de-4e8c-9a56-8d1ecaf53f92",
+                            Id = "0cad7bc7-b0f8-4ec3-93db-0c35ae0ad4c5",
                             Name = "User",
                             NormalizedName = "USER"
                         });
@@ -191,9 +191,14 @@ namespace api.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("StockId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Comments");
                 });
@@ -369,7 +374,13 @@ namespace api.Migrations
                         .WithMany("Comments")
                         .HasForeignKey("StockId");
 
+                    b.HasOne("api.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
                     b.Navigation("Stock");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("api.Models.Portfolio", b =>
